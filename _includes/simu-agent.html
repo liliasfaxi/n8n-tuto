@@ -1,0 +1,12 @@
+<div class="toile" data-simu="agent">
+<p class="toile__titre">Simulation : branchez les trois prises, une par une</p>
+<div class="agent">
+<div class="agent__tete">{% include ic.html n="robot" %} AI Agent</div>
+<div class="agent__prises">
+<button type="button" class="prise" data-prise="modele" aria-pressed="false"><span class="prise__fil"></span><span class="prise__rond">{% include ic.html n="cerveau" %}</span><b>Chat Model</b><small>le cerveau</small></button>
+<button type="button" class="prise" data-prise="memoire" aria-pressed="false"><span class="prise__fil"></span><span class="prise__rond">{% include ic.html n="memoire" %}</span><b>Memory</b><small>le carnet</small></button>
+<button type="button" class="prise" data-prise="outil" aria-pressed="false"><span class="prise__fil"></span><span class="prise__rond">{% include ic.html n="tableau" %}</span><b>Tool</b><small>les mains</small></button>
+</div>
+</div>
+<div class="journal" aria-live="polite" data-sortie></div>
+</div>

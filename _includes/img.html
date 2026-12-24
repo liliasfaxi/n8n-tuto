@@ -1,0 +1,1 @@
+<figure class="capture{% if include.etroit %} capture--etroite{% endif %}"><button type="button" class="capture__zoom" aria-label="Agrandir l'image"><img src="{{ '/images/' | append: include.src | append: '.webp' | relative_url }}" alt="{{ include.alt }}"></button><figcaption>{{ include.alt }}</figcaption></figure>

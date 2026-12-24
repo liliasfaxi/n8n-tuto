@@ -1,0 +1,9 @@
+<div class="toile toile--hero" role="img" aria-label="Un message arrive, l'agent IA le lit, puis une ligne s'ajoute dans un tableau.">
+<div class="flux">
+{% include noeud.html type="declencheur" ic="chat" nom="Un message arrive" %}
+<span class="fil fil--anime"></span>
+{% include noeud.html ic="robot" nom="L'agent IA le lit" %}
+<span class="fil fil--anime fil--suite"></span>
+{% include noeud.html ic="tableau" nom="Le tableau se remplit" %}
+</div>
+</div>

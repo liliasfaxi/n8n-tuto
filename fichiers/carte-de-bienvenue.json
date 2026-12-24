@@ -1,0 +1,54 @@
+{
+  "name": "Carte de bienvenue",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "7b0a4d52-0f2c-4b7e-9a51-1d6a3c0e1a01",
+      "name": "Démarrer",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            { "id": "a1", "name": "prenom", "value": "Amira", "type": "string" },
+            { "id": "a2", "name": "ville", "value": "Tunis", "type": "string" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "7b0a4d52-0f2c-4b7e-9a51-1d6a3c0e1a02",
+      "name": "Mes informations",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [240, 0]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b1",
+              "name": "message",
+              "value": "=Bienvenue {{ $json.prenom }} ! Nous sommes le {{ $now.toFormat('dd/MM/yyyy') }}, et il fait bon automatiser à {{ $json.ville }}.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "7b0a4d52-0f2c-4b7e-9a51-1d6a3c0e1a03",
+      "name": "Ma carte",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [480, 0]
+    }
+  ],
+  "connections": {
+    "Démarrer": { "main": [[{ "node": "Mes informations", "type": "main", "index": 0 }]] },
+    "Mes informations": { "main": [[{ "node": "Ma carte", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" }
+}

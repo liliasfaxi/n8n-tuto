@@ -1,0 +1,11 @@
+_site/
+.jekyll-cache/
+.sass-cache/
+Gemfile.lock
+.DS_Store
+vendor/
+
+# Documents de travail : ils contiennent des captures non masquées.
+# Ne jamais les publier.
+*.pdf
+.claude/

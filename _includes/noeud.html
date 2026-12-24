@@ -1,0 +1,1 @@
+<div class="noeud{% if include.type %} noeud--{{ include.type }}{% endif %}"{% if include.id %} data-noeud="{{ include.id }}"{% endif %}><span class="noeud__boite">{% include ic.html n=include.ic %}</span><span class="noeud__nom">{{ include.nom }}</span></div>

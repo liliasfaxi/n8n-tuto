@@ -1,0 +1,10 @@
+<div class="toile" data-simu="hello">
+<p class="toile__titre">Simulation : essayez avant de le faire dans n8n</p>
+<div class="flux">
+{% include noeud.html type="declencheur" ic="clic" nom="Déclencheur manuel" id="1" %}
+<span class="fil"></span>
+{% include noeud.html ic="crayon" nom="Edit Fields" id="2" %}
+</div>
+<button type="button" class="bouton-n8n" data-lancer>Execute</button>
+<div class="journal" aria-live="polite" data-sortie>Le journal est vide. Cliquez sur « Execute ».</div>
+</div>

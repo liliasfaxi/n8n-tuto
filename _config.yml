@@ -1,0 +1,38 @@
+title: n8n pas à pas
+description: Créer ses premières automatisations, sans savoir programmer — projet Impact'Hum
+lang: fr
+remote_theme: just-the-docs/just-the-docs
+
+plugins:
+  - jekyll-remote-theme
+
+# Mise en page de toutes les pages
+defaults:
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: default
+
+color_scheme: light
+search_enabled: true
+enable_copy_code_button: true
+heading_anchors: true
+
+# Lien affiché en haut à droite du site
+aux_links:
+  "Ouvrir n8n":
+    - "https://n8n.io"
+aux_links_new_tab: true
+
+footer_content: "Tuto n8n — Projet Impact'Hum — Dr. Lilia SFAXI"
+
+back_to_top: true
+back_to_top_text: "Revenir en haut"
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - "*.pdf"

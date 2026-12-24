@@ -1,0 +1,602 @@
+/* =====================================================
+   BARRE LATÉRALE — distinguer les étapes des ressources
+
+   Les règles ciblent la POSITION dans le menu, et non
+   l'adresse des pages : sur la page courante, le thème
+   supprime l'attribut href du lien.
+
+   Une seule valeur à maintenir : le nombre de pages
+   « ressources », toujours placées en fin de menu
+   (antisèche et pannes).
+   ===================================================== */
+
+$nb-ressources: 2;
+
+/* ---- Les pages des étapes ----
+   Tout ce qui n'est ni l'accueil, ni une ressource. */
+.nav-list > .nav-list-item:not(:first-child):not(:nth-last-child(-n + #{$nb-ressources})) > .nav-list-link {
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* Un petit repère coloré devant chaque étape */
+.nav-list > .nav-list-item:not(:first-child):not(:nth-last-child(-n + #{$nb-ressources})) > .nav-list-link::before {
+  content: "";
+  display: inline-block;
+  width: 3px;
+  height: 0.8em;
+  margin-right: 0.55rem;
+  vertical-align: -1px;
+  border-radius: 2px;
+  background: #7253ed;
+  opacity: 0.4;
+}
+
+.nav-list > .nav-list-item:not(:first-child):not(:nth-last-child(-n + #{$nb-ressources})) > .nav-list-link.active::before,
+.nav-list > .nav-list-item:not(:first-child):not(:nth-last-child(-n + #{$nb-ressources})) > .nav-list-link:hover::before {
+  opacity: 1;
+}
+
+/* ---- Les pages ressources : plus discrètes ---- */
+.nav-list > .nav-list-item:nth-last-child(-n + #{$nb-ressources}) > .nav-list-link {
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #5c5962;
+}
+
+/* ---- Titre de groupe, devant la première ressource ---- */
+.nav-list > .nav-list-item:nth-last-child(#{$nb-ressources}) {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #e6e3e8;
+  position: relative;
+}
+
+.nav-list > .nav-list-item:nth-last-child(#{$nb-ressources})::before {
+  content: "Ressources";
+  position: absolute;
+  top: 0.55rem;
+  left: 0.75rem;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #959396;
+}
+
+/* =====================================================
+   ENCADRÉS — définis ici, sans dépendre des callouts
+   du thème. Fonctionne avec {: .note }, {: .warning }
+   et {: .rendu } posés sur une citation.
+   ===================================================== */
+
+blockquote.note,
+blockquote.warning,
+blockquote.rendu {
+  border: 1px solid;
+  border-left-width: 5px;
+  border-radius: 4px;
+  padding: 0.9rem 1.2rem;
+  margin: 1.6rem 0;
+}
+
+blockquote.note > :first-child,
+blockquote.warning > :first-child,
+blockquote.rendu > :first-child { margin-top: 0; }
+
+blockquote.note > :last-child,
+blockquote.warning > :last-child,
+blockquote.rendu > :last-child { margin-bottom: 0; }
+
+/* ---- Bleu : une précision, un rappel ---- */
+blockquote.note {
+  background-color: #EAF2FB;
+  border-color: #B6D4F2;
+  border-left-color: #2C6FBB;
+}
+
+/* ---- Rouge : un piège, une erreur à éviter ---- */
+blockquote.warning {
+  background-color: #FDECEC;
+  border-color: #F3BFBF;
+  border-left-color: #C41E3A;
+}
+
+/* ---- Orange : à rendre ---- */
+blockquote.rendu {
+  background-color: #FFF4E5;
+  border-color: #F0C98A;
+  border-left-color: #D97706;
+}
+
+blockquote.rendu h2,
+blockquote.rendu h3 {
+  margin-top: 0;
+  color: #92400E;
+}
+
+/* Le code reste lisible sur fond coloré */
+blockquote.note code,
+blockquote.warning code,
+blockquote.rendu code {
+  background-color: rgba(0, 0, 0, 0.07);
+}
+
+/* ---- Tableaux ---- */
+table thead th {
+  background-color: #3A3A3A;
+  color: #fff;
+}
+
+table tbody tr:nth-child(even) {
+  background-color: #F7F7F9;
+}
+
+/* ---- Titres de section ---- */
+h2 {
+  border-bottom: 2px solid #E6E3E8;
+  padding-bottom: 0.3rem;
+}
+
+/* =====================================================
+   COMPOSANTS LUDIQUES DU TUTO
+   Violet : couleur du site. Corail : ce qui bouge.
+   Vert : ce qui a réussi, comme dans n8n.
+   ===================================================== */
+
+$violet: #7253ed;
+$corail: #ea4b71;
+$vert: #12833f;
+$encre: #27262b;
+$trait: #cfccd6;
+
+.ic {
+  width: 1.9rem;
+  height: 1.9rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Étape terminée : coche dans le menu */
+.nav-list-link.est-finie::after {
+  content: "✓";
+  margin-left: 0.4rem;
+  color: $vert;
+  font-weight: 700;
+}
+
+/* ---- La toile, pointillée comme l'éditeur n8n ---- */
+.toile {
+  margin: 1.6rem 0;
+  padding: 1.4rem 1.2rem;
+  border: 1px solid #e6e3e8;
+  border-radius: 10px;
+  background: #fafafb radial-gradient(#d9d6e0 1px, transparent 1px) 0 0 / 16px 16px;
+  color: $encre;
+}
+
+.toile__titre {
+  margin: 0 0 1.2rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.flux {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.noeud {
+  width: 7.5rem;
+  flex: none;
+  text-align: center;
+}
+
+.noeud__boite {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  border: 2px solid $trait;
+  border-radius: 10px;
+  background: #fff;
+  transition: border-color 0.3s;
+}
+
+.noeud--declencheur .noeud__boite { border-radius: 2.2rem 10px 10px 2.2rem; }
+
+.noeud__nom {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  line-height: 1.3;
+}
+
+.noeud.est-ok .noeud__boite { border-color: $vert; }
+
+.noeud.est-ok .noeud__boite::after {
+  content: "✓";
+  position: absolute;
+  right: 0.3rem;
+  bottom: 0;
+  color: $vert;
+  font-weight: 700;
+}
+
+.fil {
+  position: relative;
+  flex: 0 1 7rem;
+  min-width: 1rem;
+  height: 2px;
+  margin: 2.2rem -1.5rem 0;
+  background: $trait;
+}
+
+.fil.est-ok { background: $vert; }
+
+.fil--anime::after,
+.fil.en-cours::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: $corail;
+  opacity: 0;
+}
+
+.fil--anime::after { animation: circuler 4s ease-in-out infinite; }
+.fil--suite::after { animation-delay: 1.6s; }
+.fil.en-cours::after { animation: circuler-une-fois 0.8s ease-in-out; }
+
+@keyframes circuler {
+  0% { left: 0; opacity: 0; }
+  5% { opacity: 1; }
+  32% { left: calc(100% - 12px); opacity: 1; }
+  38%, 100% { left: calc(100% - 12px); opacity: 0; }
+}
+
+@keyframes circuler-une-fois {
+  from { left: 0; opacity: 1; }
+  to { left: calc(100% - 12px); opacity: 1; }
+}
+
+.bouton-n8n {
+  display: block;
+  margin: 1.2rem auto 0;
+  padding: 0.55rem 1.3rem;
+  border: 0;
+  border-radius: 8px;
+  background: $encre;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bouton-n8n:hover { background: #000; }
+.bouton-n8n:disabled { opacity: 0.55; cursor: default; }
+
+.journal {
+  max-width: 34rem;
+  margin: 1.2rem auto 0;
+  padding: 0.7rem 1rem;
+  border: 1px solid #e6e3e8;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.journal table { margin: 0; min-width: 0; }
+
+.toile button:focus-visible,
+.toile input:focus-visible,
+.quiz button:focus-visible,
+.capture__zoom:focus-visible {
+  outline: 3px solid $violet;
+  outline-offset: 2px;
+}
+
+/* ---- Boutons à bascule ---- */
+.bascule {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+
+  button {
+    padding: 0.45rem 0.9rem;
+    border: 1px solid $trait;
+    border-radius: 8px;
+    background: #fff;
+    color: $encre;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  button[aria-pressed="true"] {
+    border-color: $violet;
+    background: $violet;
+    color: #fff;
+  }
+}
+
+.champ {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+/* ---- L'agent et ses trois prises ---- */
+.agent { max-width: 26rem; margin: 0 auto; }
+
+.agent__tete {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.9rem;
+  border: 2px solid $trait;
+  border-radius: 10px;
+  background: #fff;
+  font-weight: 600;
+}
+
+.agent__prises { display: grid; grid-template-columns: repeat(3, 1fr); }
+
+.prise {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: $encre;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.prise__fil {
+  height: 2.4rem;
+  border-left: 2px dashed $trait;
+}
+
+.prise__rond {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.8rem;
+  height: 3.8rem;
+  border: 2px dashed $trait;
+  border-radius: 50%;
+  background: #fff;
+  color: #75727d;
+  transition: transform 0.25s;
+}
+
+.prise:hover .prise__rond { border-color: $violet; }
+
+.prise[aria-pressed="true"] {
+  .prise__fil { border-left: 2px solid $vert; }
+  .prise__rond { border: 2px solid $vert; color: $vert; transform: scale(1.06); }
+}
+
+/* ---- Bulles de discussion ---- */
+.bulles { max-width: 34rem; margin: 1.2rem auto 0; }
+
+.bulle {
+  width: fit-content;
+  max-width: 85%;
+  min-height: 2.6rem;
+  margin: 0 0 0.6rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid #e6e3e8;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.bulle--moi { margin-left: auto; border-color: transparent; background: #e9e4fd; }
+
+/* ---- Mini tableur ---- */
+.saisie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+
+  input {
+    width: 11rem;
+    padding: 0.5rem 0.7rem;
+    border: 1px solid #8f8b98;
+    border-radius: 8px;
+    font: inherit;
+  }
+
+  .bouton-n8n { margin: 0; }
+}
+
+.feuille {
+  max-width: 22rem;
+  margin: 1.2rem auto 0;
+
+  table { display: table; width: 100%; min-width: 0; margin: 0; background: #fff; }
+  th, td { min-width: 0; padding: 0.3rem 0.7rem; border: 1px solid #dcdde1; }
+  th { width: 2.4rem; text-align: center; font-weight: 400; }
+  thead th { background: #eef1f6; color: $encre; }
+  tbody tr:nth-child(even) { background: #fff; }
+}
+
+.ligne-neuve td { animation: surligner 1.6s ease-out; }
+
+@keyframes surligner { from { background: #bdeccd; } }
+
+/* ---- Captures d'écran ---- */
+.capture { margin: 1.4rem 0; }
+.capture--etroite { max-width: 26rem; }
+
+.capture__zoom {
+  display: block;
+  padding: 0;
+  border: 1px solid #dcd9e2;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+  cursor: zoom-in;
+}
+
+.capture img { display: block; }
+
+.capture figcaption {
+  margin-top: 0.4rem;
+  color: #5c5962;
+  font-size: 0.88rem;
+}
+
+.loupe {
+  max-width: 96vw;
+  max-height: 96vh;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  cursor: zoom-out;
+
+  img { display: block; max-width: 96vw; max-height: 94vh; }
+  &::backdrop { background: rgba(20, 18, 28, 0.75); }
+}
+
+/* ---- Quiz ---- */
+.quiz {
+  margin: 1.4rem 0;
+  padding: 1.2rem;
+  border: 1px solid #d9d0fa;
+  border-radius: 10px;
+  background: #f7f5fe;
+}
+
+.quiz__question { margin-top: 0; font-weight: 600; }
+.quiz__choix { display: grid; gap: 0.5rem; }
+
+.quiz button {
+  padding: 0.6rem 0.9rem;
+  border: 1px solid $trait;
+  border-radius: 8px;
+  background: #fff;
+  color: $encre;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover { border-color: $violet; }
+  &.est-juste { border-color: $vert; background: #e7f6ec; }
+  &.est-faux { border-color: #c41e3a; background: #fdecec; }
+}
+
+.quiz__retour { margin-bottom: 0; }
+.quiz__retour:empty { display: none; }
+
+/* ---- Liste à cocher et progression ---- */
+.task-list-item-checkbox {
+  width: 1.05rem;
+  height: 1.05rem;
+  accent-color: $vert;
+  vertical-align: -2px;
+}
+
+.task-list-item label { cursor: pointer; }
+
+.bilan { font-weight: 600; }
+
+.bilan.est-fini {
+  padding: 0.8rem 1.1rem;
+  border-radius: 8px;
+  background: #e7f6ec;
+  color: #0b5c2b;
+}
+
+/* ---- Le parcours, sur l'accueil ---- */
+.parcours {
+  margin: 1.4rem 0;
+  padding: 0 !important;
+  list-style: none !important;
+
+  li {
+    position: relative;
+    margin: 0 !important;
+    padding: 0 0 1.1rem 3.4rem;
+  }
+
+  li::before { display: none; }
+
+  li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 1.15rem;
+    top: 2.4rem;
+    bottom: 0;
+    width: 2px;
+    background: $trait;
+  }
+
+  a { font-size: 1.1rem; font-weight: 600; }
+  p { margin: 0.1rem 0 0; }
+}
+
+.parcours__num {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 2px solid $violet;
+  border-radius: 10px;
+  background: #fff;
+  color: $violet;
+  font-weight: 700;
+}
+
+.parcours li.est-finie {
+  .parcours__num { border-color: $vert; background: $vert; color: #fff; }
+  &::after { background: $vert; }
+}
+
+/* ---- Familles de nœuds ---- */
+.familles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem 1.6rem;
+  margin: 1.4rem 0;
+
+  div { display: flex; gap: 0.8rem; }
+  .ic { flex: none; color: $violet; }
+  p { margin: 0; }
+}
+
+@media (max-width: 32rem) {
+  .toile { padding: 1.1rem 0.5rem; }
+  .noeud { width: 6rem; }
+  .noeud__boite { width: 3.8rem; height: 3.8rem; }
+  .noeud--declencheur .noeud__boite { border-radius: 1.9rem 10px 10px 1.9rem; }
+  .fil { margin: 1.9rem -1.1rem 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fil::after, .ligne-neuve td { animation: none !important; }
+  .prise__rond, .noeud__boite { transition: none; }
+}
